@@ -6,6 +6,7 @@ const { Document, Packer, Paragraph, TextRun, ImageRun, Table, TableRow, TableCe
 const F = 'Poppins';
 const NAVY = '192444', ACC = '2E6BE6', INK = '2B2F38', MUTE = '6B7280', PANEL = 'F3F5FA', LINE = 'DCE1EC';
 const pt = n => Math.round(n * 20);
+const px = n => Math.round(n * 96 / 72);
 const NB = { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' };
 const noB = { top: NB, bottom: NB, left: NB, right: NB, insideHorizontal: NB, insideVertical: NB };
 const LS = 220;
@@ -31,11 +32,20 @@ const bullet = (t, sub) => new Paragraph({ children: rich(t), numbering: { refer
   spacing: { before: 0, after: 25, line: LS } });
 const group = t => p(r(t.toUpperCase(), { size: 13, bold: true, color: MUTE, cs: 20 }), { before: 70, after: 10, keepNext: true });
 
-function jobHead(co, extra, dates, role) {
+// Company logos (assets/), shown before the company name, 11pt tall
+const LOGOS = {
+  ssl: { file: 'logo-sslcommerz.png', ratio: 1019 / 200 },
+  bdapps: { file: 'logo-bdapps.png', ratio: 654 / 192 },
+};
+const logoRun = key => { const l = LOGOS[key]; const h = px(11);
+  return new ImageRun({ type: 'png', data: fs.readFileSync(__dirname + '/../assets/' + l.file), transformation: { width: Math.round(h * l.ratio), height: h } }); };
+function jobHead(co, extra, dates, role, logo, url) {
+  const name = r(co, { size: 19, bold: true, color: NAVY });
   return [
     new Paragraph({ keepNext: true, spacing: { before: 120, after: 0, line: LS },
       tabStops: [{ type: TabStopType.RIGHT, position: pt(MAIN_W) }],
-      children: [r(co, { size: 19, bold: true, color: NAVY }), ...(extra ? [r(' ' + extra, { size: 16, color: MUTE })] : []),
+      children: [...(logo ? [logoRun(logo), r('  ', { size: 16 })] : []),
+        url ? new d.ExternalHyperlink({ link: url, children: [name] }) : name, ...(extra ? [r(' ' + extra, { size: 16, color: MUTE })] : []),
         r('\t' + dates, { size: 15, color: MUTE })] }),
     p(r(role, { size: 16, color: ACC }), { after: 40, keepNext: true }),
   ];
@@ -75,7 +85,7 @@ const M = [];
 M.push(h2('Profile'));
 M.push(p(r('FinTech and sales professional with 8+ years in business development, key account management and revenue growth. Promoted three times at SSLCOMMERZ, from Executive to Deputy Manager, while managing a 250+ merchant portfolio and consistently exceeding KPI targets. Known for consultative selling, cross-functional leadership and building partnerships with embassies, NGOs, banks and MFS providers.', { size: 16 }), { after: 200, line: 245 }));
 M.push(h2('Experience'));
-M.push(...jobHead('SSLCOMMERZ Limited', '', 'Feb 2020 – Present · 6 yrs 11 mos', 'Deputy Manager & Business Service Lead'));
+M.push(...jobHead('SSLCOMMERZ Limited', '', 'Feb 2020 – Present · 6 yrs 11 mos', 'Deputy Manager & Business Service Lead', 'ssl', 'https://www.sslcommerz.com'));
 M.push(timeline([{ role: 'Executive', when: 'Feb 2020' }, { role: 'Senior Executive', when: '2023' },
   { role: 'Assistant Manager', when: '2025' }, { role: 'Deputy Manager', when: '2026 – Present', cur: true }]));
 M.push(group('Performance'));
@@ -92,7 +102,7 @@ M.push(group('Leadership & Projects'));
  'Lead the NGO Marketplace (ngo.sslcommerz.com), E-Ticketing and building management projects.',
  'Launched a specialised NGO campaign with multiple banks and MFS providers.',
  'Coordinate Operations, Finance, Campaigns, Projects, Technology and Customer Service teams to ensure seamless merchant service delivery.'].forEach(t => M.push(bullet(t)));
-M.push(...jobHead('bdapps', '(An Initiative by Robi Axiata Ltd.)', 'Feb 2018 – Dec 2019 · 1 yr 11 mos', 'Senior Coordinator'));
+M.push(...jobHead('bdapps', '(An Initiative by Robi Axiata Ltd.)', 'Feb 2018 – Dec 2019 · 1 yr 11 mos', 'Senior Coordinator', 'bdapps', 'https://bdapps.com/'));
 M.push(timeline([{ role: 'Coordinator', when: 'Feb 2018' }, { role: 'Senior Coordinator', when: '2019', cur: true }]));
 M.push(p(r(''), { line: 80, extra: { spacing: { before: 0, after: 0, line: 80, lineRule: 'exact' } } }));
 ['Spearheaded a nationwide university activation campaign, leading a team of two to onboard and manage **400+ app developers** across **60 universities**.',
