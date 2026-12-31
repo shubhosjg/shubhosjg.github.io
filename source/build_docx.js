@@ -16,8 +16,12 @@ const p = (children, o = {}) => new Paragraph({ children: Array.isArray(children
   spacing: { before: o.before || 0, after: o.after || 0, line: o.line || LS }, keepNext: o.keepNext, ...(o.extra || {}) });
 
 // bold-aware run builder: text with **bold** segments
-const rich = (t, size = 16) => t.split(/(\*\*[^*]+\*\*)/).filter(Boolean).map(s =>
-  s.startsWith('**') ? r(s.slice(2, -2), { size, bold: true, color: NAVY }) : r(s, { size }));
+// **bold** and [[link text|https://url]] segments
+const rich = (t, size = 16) => t.split(/(\*\*[^*]+\*\*|\[\[[^\]]+\]\])/).filter(Boolean).map(s => {
+  if (s.startsWith('**')) return r(s.slice(2, -2), { size, bold: true, color: NAVY });
+  if (s.startsWith('[[')) { const [txt, url] = s.slice(2, -2).split('|');
+    return new d.ExternalHyperlink({ link: url, children: [new TextRun({ text: txt, font: F, size, color: ACC })] }); }
+  return r(s, { size }); });
 
 const h2 = (text, rule = true, before = 0) => new Paragraph({
   children: [r(text.toUpperCase(), { size: 19, bold: true, color: NAVY, cs: 26 })],
@@ -75,17 +79,18 @@ M.push(...jobHead('SSLCOMMERZ Limited', '', 'Feb 2020 – Present · 6 yrs 11 mo
 M.push(timeline([{ role: 'Executive', when: 'Feb 2020' }, { role: 'Senior Executive', when: '2023' },
   { role: 'Assistant Manager', when: '2025' }, { role: 'Deputy Manager', when: '2026 – Present', cur: true }]));
 M.push(group('Performance'));
-['Delivered **103%** KPI achievement in Q2 2026 and **101%** in Q1 2026.',
+['Achieved **116%** of revenue target, generating **BDT 38,055,309**.',
+ 'Generated an additional **BDT 1,624,310** through cross-selling.',
  'Grew total portfolio transaction volume by **145%**, and drove **135%** growth across the 50 lowest-growth merchants.',
- 'Earned performance incentives **every quarter** since joining by consistently meeting targets.'].forEach(t => M.push(bullet(t)));
+ 'Earned performance incentives **every quarter** since joining.'].forEach(t => M.push(bullet(t)));
 M.push(group('Portfolio & Clients'));
 ['Manage **250+ key accounts** across Embassy, Retail, Restaurant, NGO and Business Services segments.',
  'Sole Account Manager for the Embassy & NGO segment, including the Thai, Russian and Indonesian Embassies and VFS Global.',
  'Onboarded **45+ merchants** from 5 key segments; retained high-value accounts through consultative selling and tailored solutions.'].forEach(t => M.push(bullet(t)));
 M.push(group('Leadership & Projects'));
-["Designed and launched SSLCOMMERZ's **e-ticketing platform**, first introduced as **Ticketo**.",
+["Designed and launched SSLCOMMERZ's **e-ticketing platform**, first introduced as **Ticketo** ([[saas-ticketing.sslwireless.com|https://saas-ticketing.sslwireless.com/]]).",
  'Lead the NGO Marketplace (ngo.sslcommerz.com), E-Ticketing and building management projects.',
- 'Launched a specialised NGO campaign in partnership with multiple banks and MFS providers.',
+ 'Launched a specialised NGO campaign with multiple banks and MFS providers.',
  'Coordinate Operations, Finance, Campaigns, Projects, Technology and Customer Service teams to ensure seamless merchant service delivery.'].forEach(t => M.push(bullet(t)));
 M.push(...jobHead('bdapps', '(An Initiative by Robi Axiata Ltd.)', 'Feb 2018 – Dec 2019 · 1 yr 11 mos', 'Senior Coordinator'));
 M.push(timeline([{ role: 'Coordinator', when: 'Feb 2018' }, { role: 'Senior Coordinator', when: '2019', cur: true }]));
