@@ -4,7 +4,7 @@ Personal website and CV of Shubhojit Ghosh, Deputy Manager, Key Account Manageme
 
 Live site: https://shubhosjg.github.io
 
-- `index.html` – the website (single self-contained page)
-- `Shubhojit_Ghosh_CV.pdf` – downloadable CV
-
-To update: replace `index.html` or the PDF and commit. GitHub Pages republishes automatically.
+- `index.html` – the website
+- `Shubhojit_Ghosh_CV.pdf` / `Shubhojit_Ghosh_CV.docx` – downloadable CV
+- `source/` – CV sources and `build.sh`, which rebuilds the PDF and Word files
+- `CLAUDE.md` – how every update is applied to the website, PDF and Word together
