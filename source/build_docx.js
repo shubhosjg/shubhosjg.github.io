@@ -125,7 +125,7 @@ S.push(...sideList(['Key Account Management', 'B2B Sales & Business Development'
   'Consultative Selling', 'Payment Gateway Solutions', 'Stakeholder Management', 'Cross-functional Leadership',
   'Campaign Management', 'Revenue Growth']));
 S.push(h2('Tools', false, 200));
-S.push(...sideList(['Salesforce CRM', 'Microsoft Office', 'Adobe Photoshop & Lightroom']));
+S.push(...sideList(['Salesforce CRM', 'HubSpot CRM', 'Microsoft Office', 'Adobe Photoshop & Lightroom']));
 S.push(h2('Education', false, 200));
 [['MBA, Marketing', 'American International University-Bangladesh (AIUB)', '2019 · CGPA 3.64'],
  ['BBA, Marketing', 'American International University-Bangladesh (AIUB)', '2017 · CGPA 3.34'],
