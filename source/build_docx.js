@@ -54,7 +54,7 @@ function timeline(stages) {
 
 // ---------- header ----------
 const photo = new ImageRun({ type: 'png', data: fs.readFileSync(__dirname + '/photo_ring.png'), transformation: { width: 91, height: 91 } });
-const contact = [['✉', 'shubhosjg@gmail.com'], ['✆', '+88 01711 780 559'], ['⌂', 'Aftabnagar, Dhaka 1212'], ['in', 'linkedin.com/in/shubhosjg']]
+const contact = [['✉', 'shubhosjg@gmail.com'], ['✆', '+88 01811 135 224'], ['⌂', 'Aftabnagar, Dhaka 1212'], ['in', 'linkedin.com/in/shubhosjg']]
   .flatMap(([ic, t], i) => [...(i ? [r('     ', { size: 15 })] : []), r(ic + ' ', { size: 15, bold: true, color: ACC }), r(t, { size: 15 })]);
 const HEAD_PHOTO = 84;
 const header = new Table({ width: { size: pt(MAIN_W + GAP + SIDE_W), type: WidthType.DXA },
