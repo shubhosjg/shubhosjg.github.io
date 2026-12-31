@@ -11,7 +11,7 @@ skill, education, contact, photo…), apply it to ALL of these in the same turn:
 | CV PDF + Word **with references** | same sources + `source/references.local.json` | `source/build.sh` → `source/out/` (never committed) |
 
 Company logos live in `assets/` (`logo-sslcommerz.svg/.png`, `logo-bdapps.png`) and are shared by the website,
-`source/cv.html` and `source/build_docx.js`. Company links: https://www.sslcommerz.com and https://bdapps.com/.
+`source/cv.html` and `source/build_docx.js`. Company links: https://www.sslcommerz.com and https://bdapps.com/appstore-v4-consumer/.
 
 The same text lives in three places (`index.html`, `source/cv.html`, `source/build_docx.js`).
 Every change must be made in all three, with the same wording.

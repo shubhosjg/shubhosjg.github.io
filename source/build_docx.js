@@ -42,9 +42,11 @@ const logoRun = key => { const l = LOGOS[key]; const h = px(11);
 function jobHead(co, extra, dates, role, logo, url) {
   const name = r(co, { size: 19, bold: true, color: NAVY });
   return [
-    new Paragraph({ keepNext: true, spacing: { before: 120, after: 0, line: LS },
+    // logo on its own line, above the company name
+    ...(logo ? [new Paragraph({ keepNext: true, spacing: { before: 120, after: 30 }, children: [logoRun(logo)] })] : []),
+    new Paragraph({ keepNext: true, spacing: { before: logo ? 0 : 120, after: 0, line: LS },
       tabStops: [{ type: TabStopType.RIGHT, position: pt(MAIN_W) }],
-      children: [...(logo ? [logoRun(logo), r('  ', { size: 16 })] : []),
+      children: [
         url ? new d.ExternalHyperlink({ link: url, children: [name] }) : name, ...(extra ? [r(' ' + extra, { size: 16, color: MUTE })] : []),
         r('\t' + dates, { size: 15, color: MUTE })] }),
     p(r(role, { size: 16, color: ACC }), { after: 40, keepNext: true }),
@@ -83,7 +85,7 @@ const rule = new Paragraph({ children: [r('', { size: 2 })], spacing: { before: 
 // ---------- main ----------
 const M = [];
 M.push(h2('Profile'));
-M.push(p(r('FinTech and sales professional with 8+ years in business development, key account management and revenue growth. Promoted three times at SSLCOMMERZ, from Executive to Deputy Manager, while managing a 250+ merchant portfolio and consistently exceeding KPI targets. Known for consultative selling, cross-functional leadership and building partnerships with embassies, NGOs, banks and MFS providers.', { size: 16 }), { after: 200, line: 245 }));
+M.push(p(r('FinTech and sales professional with 8+ years in business development, key account management and revenue growth. Promoted three times at SSLCOMMERZ, from Executive to Deputy Manager, while managing a 250+ merchant portfolio and consistently exceeding KPI targets. Known for consultative selling, cross-functional leadership and partnerships with embassies, NGOs, banks and MFS providers.', { size: 16 }), { after: 200, line: 245 }));
 M.push(h2('Experience'));
 M.push(...jobHead('SSLCOMMERZ Limited', '', 'Feb 2020 – Present · 6 yrs 11 mos', 'Deputy Manager & Business Service Lead', 'ssl', 'https://www.sslcommerz.com'));
 M.push(timeline([{ role: 'Executive', when: 'Feb 2020' }, { role: 'Senior Executive', when: '2023' },
@@ -96,23 +98,23 @@ M.push(group('Performance'));
 M.push(group('Portfolio & Clients'));
 ['Manage **250+ key accounts** across Embassy, Retail, Restaurant, NGO and Business Services segments.',
  'Sole Account Manager for the Embassy & NGO segment, including the Thai, Russian and Indonesian Embassies and VFS Global.',
- 'Onboarded **45+ merchants** from 5 key segments; retained high-value accounts through consultative selling and tailored solutions.'].forEach(t => M.push(bullet(t)));
+ 'Onboarded **45+ merchants** from 5 segments and retained high-value accounts.'].forEach(t => M.push(bullet(t)));
 M.push(group('Leadership & Projects'));
 ["Designed and launched SSLCOMMERZ's **e-ticketing platform**, first introduced as **Ticketo** ([[saas-ticketing.sslwireless.com|https://saas-ticketing.sslwireless.com/]]).",
  'Lead the NGO Marketplace (ngo.sslcommerz.com), E-Ticketing and building management projects.',
  'Launched a specialised NGO campaign with multiple banks and MFS providers.',
  'Coordinate Operations, Finance, Campaigns, Projects, Technology and Customer Service teams to ensure seamless merchant service delivery.'].forEach(t => M.push(bullet(t)));
-M.push(...jobHead('bdapps', '(An Initiative by Robi Axiata Ltd.)', 'Feb 2018 – Dec 2019 · 1 yr 11 mos', 'Senior Coordinator', 'bdapps', 'https://bdapps.com/'));
+M.push(...jobHead('bdapps', '(An Initiative by Robi Axiata Ltd.)', 'Feb 2018 – Dec 2019 · 1 yr 11 mos', 'Senior Coordinator', 'bdapps', 'https://bdapps.com/appstore-v4-consumer/'));
 M.push(timeline([{ role: 'Coordinator', when: 'Feb 2018' }, { role: 'Senior Coordinator', when: '2019', cur: true }]));
 M.push(p(r(''), { line: 80, extra: { spacing: { before: 0, after: 0, line: 80, lineRule: 'exact' } } }));
 ['Spearheaded a nationwide university activation campaign, leading a team of two to onboard and manage **400+ app developers** across **60 universities**.',
  'Drove app acquisition, developer engagement and revenue growth, achieving 84% of the annual revenue target while ensuring KPI compliance.',
  "Played an instrumental role in the campaign that led to bdapps' recognition as the **National App Store of Bangladesh**.",
- 'Helped build the foundation of a digital entrepreneurship ecosystem that has since grown to:'].forEach(t => M.push(bullet(t)));
+ 'Helped build a digital entrepreneurship ecosystem that has since grown to:'].forEach(t => M.push(bullet(t)));
 ['120K+ young developers hosting 125K+ mobile apps', '22% female developer participation, advancing digital inclusion',
  'BDT 280+ crore in cumulative earnings for app developers'].forEach(t => M.push(bullet(t, true)));
 M.push(...jobHead('Asian Global Ventures', '', 'Jan 2017 – May 2017', 'Brand Executive'));
-['Developed a new campaign, "Shobar Jonno Web", and generated 100+ new leads.', 'Increased sales by 5% over the previous year.'].forEach(t => M.push(bullet(t)));
+['Launched the "Shobar Jonno Web" campaign: 100+ new leads, 5% YoY sales growth.'].forEach(t => M.push(bullet(t)));
 
 // ---------- sidebar ----------
 const S = [];
