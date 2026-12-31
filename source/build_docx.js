@@ -129,12 +129,12 @@ S.push(...sideList(['Salesforce CRM', 'HubSpot CRM', 'Microsoft Office', 'Adobe 
 S.push(h2('Education', false, 200));
 [['MBA, Marketing', 'American International University-Bangladesh (AIUB)', '2019 · CGPA 3.64'],
  ['BBA, Marketing', 'American International University-Bangladesh (AIUB)', '2017 · CGPA 3.34'],
- ['HSC, Business Studies', null, 'GPA 3.50'], ['SSC, Business Studies', null, 'GPA 3.69']]
+ ['HSC, Business Studies', 'Comilla Residential College', 'GPA 3.50'], ['SSC, Business Studies', 'Comilla Modern High School', 'GPA 3.69']]
   .forEach(([a, b, c]) => { S.push(p(r(a, { size: 15, bold: true, color: NAVY }), { line: 220 }));
     if (b) S.push(p(r(b, { size: 14 }), { line: 220 }));
     S.push(p(r(c, { size: 14, color: MUTE }), { after: 110, line: 220 })); });
 S.push(h2('Awards', false, 100));
-[['Employee of the Month', 'SSLCOMMERZ · April 2024'], ['Employee of the Month', 'SSLCOMMERZ · February 2021'], ['Top Performer', 'bdapps · 2019']]
+[['Employee of the Month (twice)', 'SSLCOMMERZ · April 2024 & February 2021'], ['Top Performer', 'bdapps · 2019']]
   .forEach(([a, b]) => { S.push(p(r(a, { size: 15, bold: true, color: NAVY }), { line: 220 })); S.push(p(r(b, { size: 14, color: MUTE }), { after: 100, line: 220 })); });
 S.push(h2('References', false, 100));
 // References: only when REFS_JSON points to a local (never committed) file
