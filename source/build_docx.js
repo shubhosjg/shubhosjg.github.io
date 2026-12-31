@@ -129,7 +129,7 @@ S.push(...sideList(['Salesforce CRM', 'HubSpot CRM', 'Microsoft Office', 'Adobe 
 S.push(h2('Education', false, 200));
 [['MBA, Marketing', 'American International University-Bangladesh (AIUB)', '2019 · CGPA 3.64'],
  ['BBA, Marketing', 'American International University-Bangladesh (AIUB)', '2017 · CGPA 3.34'],
- ['HSC, Business Studies', null, '2013 · GPA 3.50'], ['SSC, Business Studies', null, '2009 · GPA 3.69']]
+ ['HSC, Business Studies', null, 'GPA 3.50'], ['SSC, Business Studies', null, 'GPA 3.69']]
   .forEach(([a, b, c]) => { S.push(p(r(a, { size: 15, bold: true, color: NAVY }), { line: 220 }));
     if (b) S.push(p(r(b, { size: 14 }), { line: 220 }));
     S.push(p(r(c, { size: 14, color: MUTE }), { after: 110, line: 220 })); });
